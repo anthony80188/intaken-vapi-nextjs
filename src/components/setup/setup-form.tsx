@@ -51,12 +51,20 @@ export function SetupForm() {
 
   // Check mic permission
   const checkMic = async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setMicPermission("denied");
+      setError("Microphone API is unavailable in this browser/environment.");
+      return;
+    }
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       stream.getTracks().forEach((t) => t.stop());
       setMicPermission("granted");
+      setError("");
     } catch {
       setMicPermission("denied");
+      setError("Microphone access was denied. Please allow microphone permission and try again.");
     }
   };
 
