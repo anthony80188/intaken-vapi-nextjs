@@ -1,10 +1,10 @@
-# Voice Intake — Vapi + Next.js Boilerplate
+# Unified Voice Intake
 
-A production-ready boilerplate for AI-powered voice intake workflows. Built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and the Vapi Web SDK.
+A branded starter application for AI-powered voice intake workflows. Built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and the Vapi Web SDK.
 
-The app implements a four-step voice intake flow: **Setup → Voice Session → Review → Export**, connected to Vapi for real-time voice conversations.
+Unified Voice Intake implements a four-step workflow: **Setup -> Voice Session -> Review -> Export**, connected to Vapi for real-time voice conversations.
 
-## Quick Start
+## Quick start
 
 ```bash
 npm install
@@ -15,7 +15,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Environment Variables
+## Environment variables
 
 Create a `.env.local` file:
 
@@ -62,14 +62,14 @@ src/
     └── summary-store.ts    # Section data and extractions
 ```
 
-### Key Design Decisions
+### Key design decisions
 
 - **Adapter pattern for Vapi**: Voice integration goes through a `VapiAdapter` interface (`lib/vapi/types.ts`). The live implementation wraps `@vapi-ai/web`. Swap voice providers by implementing the same interface.
 - **Template-driven sections**: Intake templates are plain TypeScript objects in `lib/templates.ts`. Add new templates by adding entries to the array — no code changes needed elsewhere.
 - **Zustand stores**: Three focused stores (session, transcript, summary) keep state simple and avoid prop drilling.
 - **Zod schemas**: All data shapes are validated with Zod and used as the source of TypeScript types.
 
-## How the Vapi Integration Works
+## How the Vapi integration works
 
 1. The `VapiAdapter` interface defines: `init`, `start`, `stop`, `setMuted`, `on` (events), and `destroy`.
 2. `createLiveAdapter(publicKey)` creates a Vapi Web SDK instance and maps its events:
@@ -79,7 +79,7 @@ src/
 3. If an `assistantId` is provided, `start()` uses that. Otherwise it creates an inline assistant with a default system prompt, voice, and first message.
 4. The adapter is initialized in `VoiceSessionView` and wired to Zustand stores.
 
-## What's Included as Placeholder
+## Current placeholder areas
 
 | Feature | Status |
 |---------|--------|
@@ -87,7 +87,7 @@ src/
 | Section extraction | Manual for now — plug in your NLP/LLM extraction |
 | Section progress tracking | Updates from store — connect to extraction logic |
 
-## Extending
+## Extending Unified Voice Intake
 
 ### Add a new template
 
@@ -105,7 +105,7 @@ Implement the `VapiAdapter` interface from `lib/vapi/types.ts` for your provider
 
 Replace the placeholder in `ExportView` with a call to your email API (e.g., Resend, SendGrid, or a Next.js API route).
 
-## Tech Stack
+## Tech stack
 
 - [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
 - [TypeScript](https://www.typescriptlang.org/)

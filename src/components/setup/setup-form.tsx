@@ -110,7 +110,7 @@ export function SetupForm() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="text-center space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Voice Intake</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Unified Voice Intake</h1>
         <p className="text-muted-foreground">
           Set up your session details, then start the voice-guided intake.
         </p>
@@ -214,7 +214,7 @@ NEXT_PUBLIC_VAPI_ASSISTANT_ID=your_assistant_id`}
             disabled={!name.trim() || !isConfigured}
           >
             <Play className="mr-2 h-4 w-4" />
-            Start Voice Intake
+            Start Unified Intake
           </Button>
         </CardContent>
       </Card>

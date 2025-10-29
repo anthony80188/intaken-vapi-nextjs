@@ -18,7 +18,7 @@ export default function Home() {
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <h1 className="font-semibold text-sm">Voice Intake</h1>
+            <h1 className="font-semibold text-sm">Unified Voice Intake</h1>
             <StepIndicator />
           </div>
           <EventLogDrawer />
