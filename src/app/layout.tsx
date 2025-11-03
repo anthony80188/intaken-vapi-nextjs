@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Unified Voice Intake",
-  description: "Unified AI-powered voice intake workflow built with Vapi and Next.js",
+  title: "SpeakTrace",
+  description: "AI-powered voice intake workflow built with Vapi and Next.js",
 };
 
 export default function RootLayout({

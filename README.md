@@ -1,8 +1,8 @@
-# Unified Voice Intake
+# SpeakTrace
 
-A branded starter application for AI-powered voice intake workflows. Built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and the Vapi Web SDK.
+AI-powered voice intake that turns spoken conversations into structured, exportable records. Built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and the Vapi Web SDK.
 
-Unified Voice Intake implements a four-step workflow: **Setup -> Voice Session -> Review -> Export**, connected to Vapi for real-time voice conversations.
+SpeakTrace implements a four-step workflow: **Setup -> Voice Session -> Review -> Export**, connected to Vapi for real-time voice conversations.
 
 ## Quick start
 
@@ -87,7 +87,7 @@ src/
 | Section extraction | Manual for now — plug in your NLP/LLM extraction |
 | Section progress tracking | Updates from store — connect to extraction logic |
 
-## Extending Unified Voice Intake
+## Extending SpeakTrace
 
 ### Add a new template
 
