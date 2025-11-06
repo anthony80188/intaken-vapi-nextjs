@@ -1,37 +1,33 @@
-# SpeakTrace
+# Intaken
 
-AI-powered voice intake that turns spoken conversations into structured, exportable records. Built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and the Vapi Web SDK.
+Standalone voice intake application connecting to Vapi's real-time voice API. Intaken guides users through a structured four-step workflow — **Setup → Voice Session → Review & Edit → Export** — converting spoken conversations into clean, structured, exportable records.
 
-SpeakTrace implements a four-step workflow: **Setup -> Voice Session -> Review -> Export**, connected to Vapi for real-time voice conversations.
+**Live demo:** [nextjs-vapi-voice-intake.vercel.app](https://nextjs-vapi-voice-intake.vercel.app/)
 
-## Quick start
+---
 
-```bash
-npm install
-cp .env.local.example .env.local
-# Add your Vapi keys to .env.local
-npm run dev
-```
+## Purpose
 
-Open [http://localhost:3000](http://localhost:3000).
+Demonstrates how real-time voice conversation, structured data extraction, and document generation can be composed into a guided intake workflow. Applicable to client onboarding, consultation prep, field assessments, intake interviews, and any domain where a spoken conversation needs to produce a structured output document.
 
-## Environment variables
+---
 
-Create a `.env.local` file:
+## Feature highlights
 
-```env
-NEXT_PUBLIC_VAPI_PUBLIC_KEY=your_vapi_public_key
-NEXT_PUBLIC_VAPI_ASSISTANT_ID=your_assistant_id  # optional
-```
+- **Multi-step voice intake flow** — Setup, Voice Session, Review & Edit, Export as a linear wizard with animated step transitions
+- **Real-time transcript rendering** — auto-scroll, speaker distinction, and live search across transcript entries
+- **Live section progress tracking** — sections update as the conversation progresses
+- **Structured summary review** — inline editing of AI-extracted section content before export
+- **Multi-format export** — plain text, clipboard copy, or JSON with full session metadata and AI-draft notice
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `NEXT_PUBLIC_VAPI_PUBLIC_KEY` | Yes | Your Vapi public API key from the [Vapi dashboard](https://dashboard.vapi.ai) |
-| `NEXT_PUBLIC_VAPI_ASSISTANT_ID` | No | Pre-configured Vapi assistant ID. If omitted, an inline assistant config is used. |
+---
 
-If the public key is not set, the setup screen shows a configuration guide and disables the start button.
+## Architecture highlights
 
-## Architecture
+- **Next.js 16 App Router** with Zustand for client state management across three focused stores (session, transcript, summary)
+- **Vapi Web SDK** wrapped behind a `VapiAdapter` interface — swap voice providers without touching feature components
+- **Zod-validated schemas** as the single source of truth for all data shapes and TypeScript types
+- **Template-driven intake sections** — add or modify intake templates as plain TypeScript objects with no downstream code changes
 
 ```
 src/
@@ -62,36 +58,50 @@ src/
     └── summary-store.ts    # Section data and extractions
 ```
 
-### Key design decisions
-
-- **Adapter pattern for Vapi**: Voice integration goes through a `VapiAdapter` interface (`lib/vapi/types.ts`). The live implementation wraps `@vapi-ai/web`. Swap voice providers by implementing the same interface.
-- **Template-driven sections**: Intake templates are plain TypeScript objects in `lib/templates.ts`. Add new templates by adding entries to the array — no code changes needed elsewhere.
-- **Zustand stores**: Three focused stores (session, transcript, summary) keep state simple and avoid prop drilling.
-- **Zod schemas**: All data shapes are validated with Zod and used as the source of TypeScript types.
+---
 
 ## How the Vapi integration works
 
-1. The `VapiAdapter` interface defines: `init`, `start`, `stop`, `setMuted`, `on` (events), and `destroy`.
-2. `createLiveAdapter(publicKey)` creates a Vapi Web SDK instance and maps its events:
-   - `call-start` / `call-end` → call status updates
-   - `message` (transcript type, final) → transcript entries
+1. `VapiAdapter` defines the interface: `init`, `start`, `stop`, `setMuted`, `on` (events), `destroy`.
+2. `createLiveAdapter(publicKey)` instantiates the Vapi Web SDK and maps its events:
+   - `call-start` / `call-end` → call status updates in session store
+   - `message` (transcript, final) → transcript entries appended to transcript store
    - `error` → error handling
-3. If an `assistantId` is provided, `start()` uses that. Otherwise it creates an inline assistant with a default system prompt, voice, and first message.
-4. The adapter is initialized in `VoiceSessionView` and wired to Zustand stores.
+3. If an `assistantId` is configured, `start()` uses it. Otherwise an inline assistant is created with a default system prompt, voice, and opening message.
+4. The adapter is initialized in `VoiceSessionView` and wired directly to Zustand stores.
 
-## Current placeholder areas
+---
 
-| Feature | Status |
-|---------|--------|
-| Email delivery | UI placeholder — wire your email API |
-| Section extraction | Manual for now — plug in your NLP/LLM extraction |
-| Section progress tracking | Updates from store — connect to extraction logic |
+## Quick start
 
-## Extending SpeakTrace
+```bash
+npm install
+cp .env.local.example .env.local
+# Add your Vapi keys to .env.local
+npm run dev
+```
 
-### Add a new template
+Open [http://localhost:3000](http://localhost:3000).
 
-Edit `src/lib/templates.ts` and add an entry to the `templates` array. Each template needs `id`, `name`, `description`, and a `sections` array.
+## Environment variables
+
+```env
+NEXT_PUBLIC_VAPI_PUBLIC_KEY=your_vapi_public_key
+NEXT_PUBLIC_VAPI_ASSISTANT_ID=your_assistant_id  # optional
+```
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NEXT_PUBLIC_VAPI_PUBLIC_KEY` | Yes | Your Vapi public API key from the [Vapi dashboard](https://dashboard.vapi.ai) |
+| `NEXT_PUBLIC_VAPI_ASSISTANT_ID` | No | Pre-configured assistant ID. If omitted, an inline assistant config is used. |
+
+---
+
+## Extending Intaken
+
+### Add a new intake template
+
+Edit `src/lib/templates.ts` and add an entry to the `templates` array. Each template requires `id`, `name`, `description`, and a `sections` array — no other code changes needed.
 
 ### Add extraction logic
 
@@ -99,15 +109,27 @@ In `VoiceSessionView`, subscribe to transcript updates and call `useSummaryStore
 
 ### Swap voice providers
 
-Implement the `VapiAdapter` interface from `lib/vapi/types.ts` for your provider, then update the adapter creation in `VoiceSessionView`.
+Implement the `VapiAdapter` interface from `lib/vapi/types.ts` for your provider, then replace the adapter creation in `VoiceSessionView`.
 
 ### Add email delivery
 
 Replace the placeholder in `ExportView` with a call to your email API (e.g., Resend, SendGrid, or a Next.js API route).
 
+---
+
+## Current placeholder areas
+
+| Feature | Status |
+|---------|--------|
+| Email delivery | UI placeholder — wire your email API |
+| Section extraction | Manual for now — connect your NLP/LLM extraction |
+| Section progress tracking | Updates from store — connect to extraction logic |
+
+---
+
 ## Tech stack
 
-- [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
+- [Next.js 16](https://nextjs.org/) — App Router, Turbopack
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS 4](https://tailwindcss.com/)
 - [shadcn/ui](https://ui.shadcn.com/)

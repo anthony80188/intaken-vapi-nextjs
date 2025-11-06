@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SpeakTrace",
+  title: "Intaken",
   description: "AI-powered voice intake workflow built with Vapi and Next.js",
 };
 
